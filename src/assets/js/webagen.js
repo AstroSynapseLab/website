@@ -1,10 +1,9 @@
-// webAgen research page: the hero graph pulse and the request trace in section 02,
-// plus the platform journey stepper. Loaded only on /research/webagen/ (front matter `scripts`).
-// Everything here degrades: without JS both figures show a finished request; with
+// webAgen research page: the hero page morph, the request trace in section 02 and
+// the platform journey stepper. Loaded only on /research/webagen/ (front matter `scripts`).
+// Everything here degrades: without JS both figures show a finished state; with
 // reduced motion they stay on that finished frame.
 
 const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SVG_NS = "http://www.w3.org/2000/svg";
 
 /** Resolve after `ms`, but only count time while the figure is on screen and the tab is visible. */
 function makeClock(root) {
@@ -33,192 +32,147 @@ function makeClock(root) {
 }
 
 /* ---------------------------------------------------------
-   Page blocks drawn into the hero's page frame (SVG, frame-local
-   coordinates, 250 wide). Shared with the static markup in
-   webagen.html, which is the first scenario fully built.
+   Hero: one page, reshaped. The frame always holds a page. Each new
+   prompt reshapes it in place: blocks that stay are moved and resized
+   (FLIP), their content crossfades to the new variant, new blocks grow
+   in and blocks that are no longer needed fade out. The static markup
+   in webagen.html is the first scene, so no-JS and reduced motion show
+   a finished page.
    --------------------------------------------------------- */
-export const BLOCKS = {
-  heading: (y) => `<rect class="wr-page__ph" x="16" y="${y}" width="150" height="12" rx="3"/><rect class="wr-page__ph2" x="16" y="${y + 20}" width="200" height="6" rx="3"/><rect class="wr-page__ph2" x="16" y="${y + 32}" width="170" height="6" rx="3"/><text class="wr-page__lbl" x="200" y="${y + 9}">heading</text>`,
-  filters: (y) => `<rect class="wr-page__acc" x="16" y="${y}" width="52" height="16" rx="8"/><rect class="wr-page__ph" x="74" y="${y}" width="44" height="16" rx="8"/><rect class="wr-page__ph" x="124" y="${y}" width="58" height="16" rx="8"/><text class="wr-page__lbl" x="190" y="${y + 11}">filters</text>`,
-  grid: (y) =>
-    [0, 1, 2, 3]
-      .map((i) => {
-        const x = 16 + (i % 2) * 112;
-        const yy = y + Math.floor(i / 2) * 82;
-        return `<rect class="wr-page__card" x="${x}" y="${yy}" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="${x + 8}" y="${yy + 8}" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="${x + 8}" y="${yy + 52}" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="${x + 8}" y="${yy + 62}" width="26" height="5" rx="2"/>`;
-      })
-      .join("") + `<text class="wr-page__lbl" x="16" y="${y + 176}">product-grid</text>`,
-  cta: (y) => `<rect class="wr-page__card" x="16" y="${y}" width="218" height="44" rx="8"/><rect class="wr-page__ph" x="28" y="${y + 12}" width="100" height="7" rx="3"/><rect class="wr-page__ph2" x="28" y="${y + 25}" width="70" height="5" rx="2"/><rect class="wr-page__acc" x="160" y="${y + 13}" width="62" height="18" rx="9"/>`,
-  text: (y) =>
-    [210, 200, 214, 140].map((w, i) => `<rect class="wr-page__ph2" x="16" y="${y + i * 12}" width="${w}" height="6" rx="3"/>`).join("") +
-    `<text class="wr-page__lbl" x="16" y="${y + 58}">text-block</text>`,
-  stats: (y) =>
-    [0, 1, 2]
-      .map((i) => `<rect class="wr-page__card" x="${16 + i * 74}" y="${y}" width="68" height="56" rx="6"/><rect class="wr-page__acc wr-page__acc--soft" x="${26 + i * 74}" y="${y + 12}" width="30" height="12" rx="3"/><rect class="wr-page__ph2" x="${26 + i * 74}" y="${y + 34}" width="44" height="5" rx="2"/>`)
-      .join("") + `<text class="wr-page__lbl" x="16" y="${y + 72}">stats</text>`,
-  detail: (y) => `<rect class="wr-page__card" x="16" y="${y}" width="218" height="150" rx="8"/><rect class="wr-page__img" x="26" y="${y + 10}" width="96" height="96" rx="6"/><rect class="wr-page__ph" x="132" y="${y + 14}" width="90" height="10" rx="3"/><rect class="wr-page__ph2" x="132" y="${y + 32}" width="80" height="6" rx="3"/><rect class="wr-page__ph2" x="132" y="${y + 44}" width="64" height="6" rx="3"/><rect class="wr-page__acc" x="132" y="${y + 62}" width="34" height="9" rx="3"/><rect class="wr-page__ph" x="26" y="${y + 118}" width="24" height="20" rx="4"/><rect class="wr-page__acc wr-page__acc--soft" x="54" y="${y + 118}" width="24" height="20" rx="4"/><rect class="wr-page__ph" x="82" y="${y + 118}" width="24" height="20" rx="4"/><text class="wr-page__lbl" x="150" y="${y + 132}">product-detail</text>`,
+const CARD = (inner) => `<span class="wr-morph__card">${inner}</span>`;
+const MORPH_CONTENT = {
+  hero: `<span class="wr-morph__bar wr-morph__bar--h" style="--w:62%"></span><span class="wr-morph__bar" style="--w:44%"></span>`,
+  about: `<span class="wr-morph__bar wr-morph__bar--h" style="--w:48%"></span><span class="wr-morph__bar" style="--w:70%"></span>`,
+  banner: `<span class="wr-morph__bar wr-morph__bar--h" style="--w:36%"></span>`,
+  chips: `<span class="wr-morph__chip wr-morph__chip--on"></span><span class="wr-morph__chip"></span><span class="wr-morph__chip"></span><span class="wr-morph__chip"></span>`,
+  grid: ["cyan", "violet", "gold", "cream"]
+    .map((c) => CARD(`<span class="wr-morph__img wr-morph__img--${c}"></span><span class="wr-morph__bar" style="--w:70%"></span><span class="wr-morph__bar wr-morph__bar--acc wr-morph__bar--s" style="--w:30%"></span>`))
+    .join(""),
+  stats: CARD(`<span class="wr-morph__num"></span><span class="wr-morph__bar wr-morph__bar--s" style="--w:70%"></span>`).repeat(3),
+  team: CARD(`<span class="wr-morph__avatar"></span><span class="wr-morph__bar wr-morph__bar--s" style="--w:70%"></span>`).repeat(3),
+  search: `<span class="wr-morph__field"></span><span class="wr-morph__field"></span><span class="wr-morph__field"></span><span class="wr-morph__field"></span><span class="wr-morph__go"></span>`,
+  rows: CARD(`<span class="wr-morph__dot"></span><span class="wr-morph__bar" style="--w:80%"></span><span class="wr-morph__price"></span>`).repeat(3),
+  cta: `<span class="wr-morph__bar" style="--w:46%"></span><span class="wr-morph__pill"></span>`,
 };
-export const HEIGHTS = { heading: 46, filters: 28, grid: 186, cta: 56, text: 66, stats: 82, detail: 162 };
-const PICK_LABEL = { heading: "heading", filters: "filters", grid: "product-grid", cta: "cta", text: "text-block", stats: "stats", detail: "product-detail" };
+const MORPH_LABEL = { hero: "hero", about: "hero", banner: "hero", chips: "filters", grid: "product-grid", stats: "stats", team: "team", search: "search", rows: "results", cta: "cta" };
 
-/** Build a page's blocks as SVG markup, top to bottom. */
-export function pageMarkup(comps) {
-  let y = 40;
-  return comps
-    .map((comp) => {
-      const markup = `<g class="wr-page__blk is-on">${BLOCKS[comp](y)}</g>`;
-      y += HEIGHTS[comp] + 12;
-      return markup;
-    })
-    .join("");
-}
-
-export const SCENARIOS = [
-  { prompt: "Show me running shoes", route: "browse", slots: "activity: running", comps: ["heading", "filters", "grid", "cta"] },
-  { prompt: "Tell me about the company", route: "free", slots: null, comps: ["heading", "text", "stats", "cta"] },
-  { prompt: "Size 42, the yellow pair", route: "buy", slots: "size: 42 · colour: yellow", comps: ["detail", "cta"] },
+/** Scenes: [key, variant, height in frame px (frame is 460 wide)]. A key shared between scenes is the same block, reshaped. */
+export const MORPH_SCENES = [
+  { prompt: "Show me running shoes", blocks: [["hero", "hero", 120], ["chips", "chips", 24], ["cards", "grid", 190], ["cta", "cta", 52]] },
+  { prompt: "Tell me about the company", blocks: [["hero", "about", 76], ["cards", "stats", 78], ["team", "team", 96], ["cta", "cta", 52]] },
+  { prompt: "Flights to Lisbon in May", blocks: [["search", "search", 100], ["hero", "banner", 54], ["cards", "rows", 150], ["cta", "cta", 52]] },
 ];
 
-/* ---------------------------------------------------------
-   Hero: graph pulse. A prompt types into the page frame, a pulse
-   walks the GenUI graph (validate → router → [extractSlots] →
-   select → create → stream → newComponent → … → end) and every pass
-   through "stream" drops one component into the page.
-   --------------------------------------------------------- */
-function initGraph() {
-  const root = document.querySelector("[data-wr-graph]");
-  if (!root || prefersReducedMotion) return;
-  const page = root.querySelector("[data-wr-page]");
-  const prompt = root.querySelector("[data-wr-prompt]");
-  const pulse = root.querySelector("[data-wr-pulse]");
-  const send = root.querySelector("[data-wr-send]");
-  if (!page || !prompt || !pulse) return;
+/** One block as markup; also used to write the static first scene into webagen.html. */
+export function morphBlock(key, variant, height) {
+  return `<div class="wr-morph__blk wr-morph__blk--${variant}" data-key="${key}" data-variant="${variant}" style="--h:${height}"><span class="wr-morph__tag">${MORPH_LABEL[variant]}</span><div class="wr-morph__ct">${MORPH_CONTENT[variant]}</div></div>`;
+}
 
-  const nodes = Object.fromEntries([...root.querySelectorAll("[data-node]")].map((el) => [el.dataset.node, el]));
-  const edges = {};
-  root.querySelectorAll("[data-edge]").forEach((el) => {
-    const nums = el.getAttribute("d").match(/-?\d+(\.\d+)?/g).map(Number);
-    const pts = [];
-    for (let i = 0; i < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
-    edges[el.dataset.edge] = { el, pts };
-  });
-  const tags = Object.fromEntries([...root.querySelectorAll("[data-tag]")].map((el) => [el.dataset.tag, el]));
+function initMorph() {
+  const root = document.querySelector("[data-wr-morph]");
+  if (!root || prefersReducedMotion) return;
+  const page = root.querySelector("[data-morph-page]");
+  const promptBox = root.querySelector("[data-morph-prompt]");
+  const promptText = root.querySelector("[data-morph-text]");
+  if (!page || !promptBox || !promptText) return;
+  const EASE = "cubic-bezier(.22,1,.36,1)";
+  const live = new Map([...page.querySelectorAll("[data-key]")].map((el) => [el.dataset.key, el]));
   const { sleep } = makeClock(root);
 
-  const on = (key, state = true) => nodes[key]?.classList.toggle("is-on", state);
-  const resetGraph = () => {
-    Object.keys(nodes).forEach((key) => on(key, false));
-    Object.values(tags).forEach((tag) => tag.classList.remove("is-on"));
-    pulse.classList.remove("is-on");
-  };
-  const showTag = (key, text) => {
-    tags[key].textContent = text;
-    tags[key].classList.add("is-on");
+  const create = (key, variant, height) => {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = morphBlock(key, variant, height);
+    return tmp.firstElementChild;
   };
 
-  async function travel(id, ms) {
-    const edge = edges[id];
-    if (!edge) return;
-    const { el, pts } = edge;
-    el.classList.add("is-hot");
-    pulse.classList.add("is-on");
-    const seg = [];
-    let length = 0;
-    for (let i = 1; i < pts.length; i++) {
-      const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-      seg.push(d);
-      length += d;
-    }
-    await sleep(0);
-    await new Promise((resolve) => {
-      const t0 = performance.now();
-      const frame = (now) => {
-        const k = Math.min(1, (now - t0) / ms);
-        let dist = k * length;
-        let i = 0;
-        while (i < seg.length - 1 && dist > seg[i]) dist -= seg[i++];
-        const [ax, ay] = pts[i];
-        const [bx, by] = pts[i + 1];
-        const r = seg[i] ? dist / seg[i] : 1;
-        pulse.setAttribute("cx", ax + (bx - ax) * r);
-        pulse.setAttribute("cy", ay + (by - ay) * r);
-        if (k < 1) requestAnimationFrame(frame);
-        else resolve();
-      };
-      requestAnimationFrame(frame);
+  const swapContent = (el, variant) => {
+    const old = el.querySelector(".wr-morph__ct");
+    const next = document.createElement("div");
+    next.className = "wr-morph__ct is-hidden";
+    next.innerHTML = MORPH_CONTENT[variant];
+    el.appendChild(next);
+    el.classList.replace(`wr-morph__blk--${el.dataset.variant}`, `wr-morph__blk--${variant}`);
+    el.dataset.variant = variant;
+    el.querySelector(".wr-morph__tag").textContent = MORPH_LABEL[variant];
+    requestAnimationFrame(() => {
+      old.classList.add("is-hidden");
+      next.classList.remove("is-hidden");
     });
-    setTimeout(() => el.classList.remove("is-hot"), 450);
+    setTimeout(() => old.remove(), 500);
+  };
+
+  function reshape(scene) {
+    const pageBox = page.getBoundingClientRect();
+    const before = new Map([...live].map(([key, el]) => [key, el.getBoundingClientRect()]));
+    const keys = new Set(scene.blocks.map(([key]) => key));
+
+    // blocks this scene does not use: pin them where they are and fade out
+    live.forEach((el, key) => {
+      if (keys.has(key)) return;
+      const box = before.get(key);
+      el.classList.add("is-leaving");
+      el.style.setProperty("--lx", `${box.left - pageBox.left}px`);
+      el.style.setProperty("--ly", `${box.top - pageBox.top}px`);
+      el.style.setProperty("--lw", `${box.width}px`);
+      el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.94)" }], { duration: 380, easing: EASE, fill: "forwards" }).finished.then(() => el.remove());
+      live.delete(key);
+    });
+
+    // put the scene's blocks in order, creating or restyling as needed
+    const placed = scene.blocks.map(([key, variant, height]) => {
+      let el = live.get(key);
+      const isNew = !el;
+      if (isNew) {
+        el = create(key, variant, height);
+        live.set(key, el);
+      } else {
+        if (el.dataset.variant !== variant) swapContent(el, variant);
+        el.style.setProperty("--h", height);
+      }
+      page.appendChild(el);
+      return { el, isNew };
+    });
+
+    // FLIP: animate each kept block from its old box to its new one; new blocks grow in
+    placed.forEach(({ el, isNew }, i) => {
+      el.classList.add("is-touched");
+      setTimeout(() => el.classList.remove("is-touched"), 1100 + i * 120);
+      if (isNew) {
+        el.animate([{ opacity: 0, transform: "translateY(14px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 180 + i * 90, easing: EASE, fill: "backwards" });
+        return;
+      }
+      const from = before.get(el.dataset.key);
+      const to = el.getBoundingClientRect();
+      el.animate(
+        [
+          { transform: `translateY(${from.top - to.top}px)`, height: `${from.height}px` },
+          { transform: "none", height: `${to.height}px` },
+        ],
+        { duration: 760, delay: i * 60, easing: EASE },
+      );
+    });
   }
 
   async function typePrompt(text) {
-    prompt.textContent = "";
+    promptText.textContent = "";
     for (const ch of text) {
-      prompt.textContent += ch;
-      await sleep(38);
+      promptText.textContent += ch;
+      await sleep(45);
     }
-  }
-
-  async function run(scenario) {
-    page.replaceChildren();
-    resetGraph();
-    await typePrompt(scenario.prompt);
-    await sleep(380);
-    send?.classList.add("is-sent");
-    setTimeout(() => send?.classList.remove("is-sent"), 700);
-
-    on("validate");
-    await sleep(260);
-    await travel("validate-router", 520);
-    on("router");
-    showTag("route", `route: ${scenario.route}`);
-    await sleep(380);
-    if (scenario.slots) {
-      await travel("router-slots", 520);
-      on("slots");
-      showTag("slots", scenario.slots);
-      await sleep(420);
-      await travel("slots-select", 520);
-    } else {
-      await travel("router-select", 520);
-    }
-
-    let y = 40;
-    for (let i = 0; i < scenario.comps.length; i++) {
-      const comp = scenario.comps[i];
-      on("select");
-      showTag("comp", `pick: ${PICK_LABEL[comp]}`);
-      await sleep(160);
-      await travel("select-create", 380);
-      on("create");
-      await sleep(160);
-      await travel("create-stream", 260);
-      on("stream");
-      await travel("stream-page", 220);
-      const block = document.createElementNS(SVG_NS, "g");
-      block.setAttribute("class", "wr-page__blk");
-      block.innerHTML = BLOCKS[comp](y);
-      page.appendChild(block);
-      requestAnimationFrame(() => requestAnimationFrame(() => block.classList.add("is-on")));
-      y += HEIGHTS[comp] + 12;
-      await travel("stream-newc", 420);
-      on("newc");
-      ["select", "create", "stream"].forEach((key) => on(key, false));
-      if (i < scenario.comps.length - 1) {
-        await travel("newc-select", 480);
-        on("newc", false);
-      }
-    }
-    tags.comp.classList.remove("is-on");
-    await travel("newc-end", 380);
-    on("end");
-    pulse.classList.remove("is-on");
-    await sleep(2800);
   }
 
   (async () => {
-    // the static markup already shows scenario 1 built; hold it briefly, then loop
-    await sleep(1200);
-    for (let i = 0; ; i++) await run(SCENARIOS[i % SCENARIOS.length]);
+    await sleep(1800);
+    for (let i = 1; ; i++) {
+      const scene = MORPH_SCENES[i % MORPH_SCENES.length];
+      await typePrompt(scene.prompt);
+      await sleep(350);
+      promptBox.classList.add("is-sent");
+      setTimeout(() => promptBox.classList.remove("is-sent"), 900);
+      await sleep(250);
+      reshape(scene);
+      await sleep(3200);
+    }
   })();
 }
 
@@ -286,6 +240,6 @@ function initJourney() {
   observer.observe(journey, { attributes: true, attributeFilter: ["class"] });
 }
 
-initGraph();
+initMorph();
 initTrace();
 initJourney();

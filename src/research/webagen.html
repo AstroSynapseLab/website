@@ -22,58 +22,16 @@ demo: https://webagen.astrosynapse.ai
       <div class="cta-row" data-reveal="d2"><a class="btn btn--primary" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><a class="btn btn--ghost" href="{{ demo }}/website/" target="_blank" rel="noopener">Website demo ↗</a></div>
     </div>
 
-    <figure class="wr-graph" data-wr-graph data-reveal="d2">
-      <div class="wr-graph__stage">
-        <svg class="wr-graph__svg" viewBox="0 0 440 600" role="img" aria-labelledby="wr-graph-title">
-          <title id="wr-graph-title">The webAgen graph handling one visitor request: validate, route, extract slots, then select, create and stream one component at a time until the page is done</title>
-          <defs>
-            <filter id="wr-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <marker id="wr-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="rgba(244,239,230,.3)"/></marker>
-          </defs>
-          <g class="wr-graph__edges">
-            <path class="wr-graph__edge" data-edge="validate-router" d="M215 74 L215 120" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="router-slots" d="M150 137 L75 137 L75 210" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="router-select" d="M215 154 L215 300" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge" data-edge="slots-select" d="M75 244 L75 317 L150 317" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge" data-edge="select-create" d="M215 334 L215 390" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="create-stream" d="M280 407 L300 407" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="stream-page" d="M410 407 L440 407"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="stream-newc" d="M355 424 L355 497 L280 497" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="newc-select" d="M150 497 L120 497 L120 325 L150 325" marker-end="url(#wr-arrow)"/>
-            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="newc-end" d="M215 514 L215 556" marker-end="url(#wr-arrow)"/>
-            <text class="wr-graph__elabel" x="82" y="130">buy / browse</text>
-            <text class="wr-graph__elabel" x="222" y="230">free</text>
-            <text class="wr-graph__elabel" x="414" y="400">json</text>
-            <text class="wr-graph__elabel" x="86" y="420">more</text>
-            <text class="wr-graph__elabel" x="222" y="540">done</text>
-          </g>
-          <g class="wr-graph__nodes">
-            <g class="wr-graph__node" data-node="validate"><rect x="150" y="40" width="130" height="34" rx="8"/><text x="215" y="61">validate</text></g>
-            <g class="wr-graph__node" data-node="router"><rect x="150" y="120" width="130" height="34" rx="8"/><text x="215" y="141">router</text></g>
-            <g class="wr-graph__node" data-node="slots"><rect x="10" y="210" width="130" height="34" rx="8"/><text x="75" y="231">extractSlots</text></g>
-            <g class="wr-graph__node" data-node="select"><rect x="150" y="300" width="130" height="34" rx="8"/><text x="215" y="321">selectComponent</text></g>
-            <g class="wr-graph__node" data-node="create"><rect x="150" y="390" width="130" height="34" rx="8"/><text x="215" y="411">createComponent</text></g>
-            <g class="wr-graph__node" data-node="stream"><rect x="300" y="390" width="110" height="34" rx="8"/><text x="355" y="411">stream</text></g>
-            <g class="wr-graph__node" data-node="newc"><rect x="150" y="480" width="130" height="34" rx="8"/><text x="215" y="501">newComponent</text></g>
-            <g class="wr-graph__node wr-graph__node--term" data-node="end"><rect x="150" y="556" width="130" height="34" rx="17"/><text x="215" y="577">end</text></g>
-          </g>
-          <text class="wr-graph__tag" data-tag="route" x="288" y="141"></text>
-          <text class="wr-graph__tag" data-tag="slots" x="20" y="268"></text>
-          <text class="wr-graph__tag" data-tag="comp" x="288" y="321"></text>
-          <circle class="wr-graph__pulse" data-wr-pulse r="4" cx="215" cy="40" filter="url(#wr-glow)"/>
-        </svg>
-        <svg class="wr-graph__page wr-page" viewBox="0 0 250 600" aria-hidden="true" focusable="false">
-          <rect class="wr-page__frame" x="0" y="20" width="250" height="560" rx="14"/>
-          <rect class="wr-page__chrome" x="0" y="20" width="250" height="26" rx="14"/>
-          <circle class="wr-page__dot" cx="14" cy="33" r="3"/><circle class="wr-page__dot" cx="25" cy="33" r="3"/><circle class="wr-page__dot" cx="36" cy="33" r="3"/>
-          <rect class="wr-page__url" x="54" y="28" width="150" height="10" rx="5"/>
-          <g transform="translate(0 20)">
-            <g data-wr-page><g class="wr-page__blk is-on"><rect class="wr-page__ph" x="16" y="40" width="150" height="12" rx="3"/><rect class="wr-page__ph2" x="16" y="60" width="200" height="6" rx="3"/><rect class="wr-page__ph2" x="16" y="72" width="170" height="6" rx="3"/><text class="wr-page__lbl" x="200" y="49">heading</text></g><g class="wr-page__blk is-on"><rect class="wr-page__acc" x="16" y="98" width="52" height="16" rx="8"/><rect class="wr-page__ph" x="74" y="98" width="44" height="16" rx="8"/><rect class="wr-page__ph" x="124" y="98" width="58" height="16" rx="8"/><text class="wr-page__lbl" x="190" y="109">filters</text></g><g class="wr-page__blk is-on"><rect class="wr-page__card" x="16" y="138" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="24" y="146" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="24" y="190" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="24" y="200" width="26" height="5" rx="2"/><rect class="wr-page__card" x="128" y="138" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="136" y="146" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="136" y="190" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="136" y="200" width="26" height="5" rx="2"/><rect class="wr-page__card" x="16" y="220" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="24" y="228" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="24" y="272" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="24" y="282" width="26" height="5" rx="2"/><rect class="wr-page__card" x="128" y="220" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="136" y="228" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="136" y="272" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="136" y="282" width="26" height="5" rx="2"/><text class="wr-page__lbl" x="16" y="314">product-grid</text></g><g class="wr-page__blk is-on"><rect class="wr-page__card" x="16" y="336" width="218" height="44" rx="8"/><rect class="wr-page__ph" x="28" y="348" width="100" height="7" rx="3"/><rect class="wr-page__ph2" x="28" y="361" width="70" height="5" rx="2"/><rect class="wr-page__acc" x="160" y="349" width="62" height="18" rx="9"/></g></g>
-            <rect class="wr-page__prompt" x="12" y="516" width="226" height="32" rx="16"/>
-            <text class="wr-page__prompt-text" data-wr-prompt x="26" y="536">Show me running shoes</text>
-            <g class="wr-page__send" data-wr-send><rect x="214" y="522" width="20" height="20" rx="10"/><path d="M224 537 L224 527 M220 531 L224 527 L228 531"/></g>
-          </g>
-        </svg>
+    <figure class="wr-morph" data-wr-morph data-reveal="d2">
+      <div class="wr-morph__frame" role="img" aria-label="Illustration: a web page reshaping itself as a visitor types different requests: running shoes, the company, flights to Lisbon">
+        <div class="wr-morph__chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="wr-morph__page" data-morph-page aria-hidden="true">
+          <div class="wr-morph__blk wr-morph__blk--hero" data-key="hero" data-variant="hero" style="--h:120"><span class="wr-morph__tag">hero</span><div class="wr-morph__ct"><span class="wr-morph__bar wr-morph__bar--h" style="--w:62%"></span><span class="wr-morph__bar" style="--w:44%"></span></div></div>
+          <div class="wr-morph__blk wr-morph__blk--chips" data-key="chips" data-variant="chips" style="--h:24"><span class="wr-morph__tag">filters</span><div class="wr-morph__ct"><span class="wr-morph__chip wr-morph__chip--on"></span><span class="wr-morph__chip"></span><span class="wr-morph__chip"></span><span class="wr-morph__chip"></span></div></div>
+          <div class="wr-morph__blk wr-morph__blk--grid" data-key="cards" data-variant="grid" style="--h:190"><span class="wr-morph__tag">product-grid</span><div class="wr-morph__ct"><span class="wr-morph__card"><span class="wr-morph__img wr-morph__img--cyan"></span><span class="wr-morph__bar" style="--w:70%"></span><span class="wr-morph__bar wr-morph__bar--acc wr-morph__bar--s" style="--w:30%"></span></span><span class="wr-morph__card"><span class="wr-morph__img wr-morph__img--violet"></span><span class="wr-morph__bar" style="--w:70%"></span><span class="wr-morph__bar wr-morph__bar--acc wr-morph__bar--s" style="--w:30%"></span></span><span class="wr-morph__card"><span class="wr-morph__img wr-morph__img--gold"></span><span class="wr-morph__bar" style="--w:70%"></span><span class="wr-morph__bar wr-morph__bar--acc wr-morph__bar--s" style="--w:30%"></span></span><span class="wr-morph__card"><span class="wr-morph__img wr-morph__img--cream"></span><span class="wr-morph__bar" style="--w:70%"></span><span class="wr-morph__bar wr-morph__bar--acc wr-morph__bar--s" style="--w:30%"></span></span></div></div>
+          <div class="wr-morph__blk wr-morph__blk--cta" data-key="cta" data-variant="cta" style="--h:52"><span class="wr-morph__tag">cta</span><div class="wr-morph__ct"><span class="wr-morph__bar" style="--w:46%"></span><span class="wr-morph__pill"></span></div></div>
+        </div>
+        <div class="wr-morph__prompt" data-morph-prompt aria-hidden="true"><span class="wr-morph__text" data-morph-text>Show me running shoes</span><span class="wr-morph__send">↑</span></div>
       </div>
     </figure>
     <div class="wr-hero__bar" data-reveal="d3">
@@ -350,7 +308,7 @@ demo: https://webagen.astrosynapse.ai
     <div data-reveal="d1">
       <a class="closing__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
       <div class="cta-row"><a class="btn btn--primary" href="/contact/">Contact us →</a><a class="btn btn--ghost" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><a class="btn btn--ghost" href="/research/">← All research</a></div>
-      <p class="st-code closing__credit">The graph, request trace, conversation and component spec on this page are illustrative.</p>
+      <p class="st-code closing__credit">The hero animation, request trace, conversation and component spec on this page are illustrative.</p>
     </div>
   </div>
 </section>
