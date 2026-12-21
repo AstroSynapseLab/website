@@ -3,8 +3,7 @@ layout: webagen.njk
 title: webAgen · Generative UI
 description: Generative UI from a prompt. Describe what you need and an AI agent assembles a live interface from vetted components.
 demo: https://webagen.astrosynapse.ai
-# TODO: placeholder; replace with a dedicated og-webagen image in site.ogImages
-ogImage: deep-space
+ogImage: webagen
 ---
 
 <!-- ============ HERO + USE CASES ============ -->
@@ -47,11 +46,11 @@ ogImage: deep-space
         <div class="wa-case wa-case--planned">
           <span class="wa-case__stage" aria-hidden="true">
             <span class="wa-mini wa-mini--empty">?</span>
-            <span class="wa-prompt wa-prompt--empty"><span class="wa-prompt__txt">Your use case…</span><span class="wa-prompt__caret"></span></span>
+            <span class="wa-prompt wa-prompt--empty"><span class="wa-prompt__txt">Flights to Lisbon in May…</span><span class="wa-prompt__caret"></span></span>
           </span>
           <span class="wa-case__foot">
-            <span class="wa-case__head"><span class="wa-case__title">Next use case</span><span class="badge badge--dev">Planned</span></span>
-            <span class="wa-case__cap">To be decided · <span class="wa-case__go">Being scoped</span></span>
+            <span class="wa-case__head"><span class="wa-case__title">Travel booking</span><span class="badge badge--dev">Planned</span></span>
+            <span class="wa-case__cap">Flights and hotels · <span class="wa-case__go">Being scoped</span></span>
           </span>
         </div>
       </li>
@@ -109,7 +108,7 @@ ogImage: deep-space
   <div class="wrap" data-reveal>
     <h2>See it build itself.</h2>
     <p class="lede">Try a live demo, or talk to us about your use case.</p>
-    <div class="cta-row"><a class="btn btn--primary" href="{{ demo }}/website/" target="_blank" rel="noopener">Website demo ↗</a><a class="btn btn--ghost" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><span class="btn btn--ghost wa-btn-planned" aria-disabled="true">Next use case · planned</span></div>
+    <div class="cta-row"><a class="btn btn--primary" href="{{ demo }}/website/" target="_blank" rel="noopener">Website demo ↗</a><a class="btn btn--ghost" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><span class="btn btn--ghost wa-btn-planned" aria-disabled="true">Travel booking · planned</span></div>
     <p class="wa-closing__contact"><a class="ulink" href="{{ site.url }}/contact/">Contact us <span class="ulink__arr">→</span></a></p>
   </div>
 </section>

@@ -29,6 +29,7 @@ const JS_ENTRIES = {
   "src/assets/js/gedor.js": "assets/js/gedor.js",
   "src/assets/js/interpress.js": "assets/js/interpress.js",
   "src/assets/js/asai.js": "assets/js/asai.js",
+  "src/assets/js/webagen.js": "assets/js/webagen.js",
 };
 
 /** Content hashes of built assets, used for cache-busting query strings. */

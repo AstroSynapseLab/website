@@ -1,43 +1,356 @@
 ---
 layout: base.njk
-title: webAgen · Astro Synapse
-description: Agentic website generation platform.
+title: "webAgen: an agent that builds your website, not a template · Astro Synapse"
+description: "webAgen builds a page for each visitor. An agent reads what they ask, picks components from a vetted library and assembles the page live, guided by navigation flows the team defines."
 code: RS/05
 navKey: research
 crumb: webAgen
-ogImage: deep-space
-productPanel: true
+ogImage: webagen
+footerAnchor: false
+scripts: ["/assets/js/webagen.js"]
+demo: https://webagen.astrosynapse.ai
 ---
 {%- from "macros.njk" import bgVideo -%}
 
 <!-- ============ PAGE HERO ============ -->
-<section class="page-hero">
-  {{ bgVideo("deep-space", eager=true) }}
-  <div class="wrap page-hero__grid">
-    <div>
-      <p class="kicker" data-reveal><span>Research 05</span><span>In Development</span></p>
+<section class="page-hero page-hero--tall wr-hero">
+  <div class="wrap wr-hero__grid">
+    <div class="wr-hero__copy">
+      <p class="kicker" data-reveal><span>Research 05</span><span>Generative UI</span></p>
       <h1 data-reveal="d1">An agent that builds your website, not a template.</h1>
-      <p class="lede" data-reveal="d2">Agentic website generation platform.</p>
+      <p class="lede" data-reveal="d2">webAgen replaces the one-size-fits-all website with a page built for each visitor. An agent reads what they ask, picks components from a vetted library and assembles the page live, in your brand and from your content.</p>
+      <div class="cta-row" data-reveal="d2"><a class="btn btn--primary" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><a class="btn btn--ghost" href="{{ demo }}/website/" target="_blank" rel="noopener">Website demo ↗</a></div>
     </div>
-    <div class="page-hero__aside" data-reveal="d3"><div class="meta-card"><div class="meta-card__place"><span class="globe" aria-hidden="true"></span>005</div><div class="meta-card__text">In Development.<br>Built in-house.</div></div></div>
-  </div>
-</section>
 
-<section class="section section--intro-tight">
-  <div class="wrap">
-    <div class="product-banner product-banner--webagen" data-reveal>
-      <div class="product-banner__top"><h2>webAgen</h2><span class="badge badge--dev">In Development</span></div>
-      <span class="product-banner__num">005</span>
-    </div>
-    <div class="product-grid">
-      <div data-reveal>
-        <div class="prose"><p>Instead of a classic website, webAgen is an agent that generates a website for you based on your conversation with it: a CMS platform built for agentic websites.</p></div>
-        <ul class="pills"><li class="pill">agentic</li><li class="pill">CMS</li><li class="pill">in development</li></ul>
-        <div class="cta-row"><a class="btn btn--primary" href="/contact/">Contact us →</a><button class="btn btn--ghost" type="button" data-open-product="webagen">Quick view ⤢</button></div>
+    <figure class="wr-graph" data-wr-graph data-reveal="d2">
+      <div class="wr-graph__stage">
+        <svg class="wr-graph__svg" viewBox="0 0 440 600" role="img" aria-labelledby="wr-graph-title">
+          <title id="wr-graph-title">The webAgen graph handling one visitor request: validate, route, extract slots, then select, create and stream one component at a time until the page is done</title>
+          <defs>
+            <filter id="wr-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <marker id="wr-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="rgba(244,239,230,.3)"/></marker>
+          </defs>
+          <g class="wr-graph__edges">
+            <path class="wr-graph__edge" data-edge="validate-router" d="M215 74 L215 120" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="router-slots" d="M150 137 L75 137 L75 210" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="router-select" d="M215 154 L215 300" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge" data-edge="slots-select" d="M75 244 L75 317 L150 317" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge" data-edge="select-create" d="M215 334 L215 390" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="create-stream" d="M280 407 L300 407" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="stream-page" d="M410 407 L440 407"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="stream-newc" d="M355 424 L355 497 L280 497" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="newc-select" d="M150 497 L120 497 L120 325 L150 325" marker-end="url(#wr-arrow)"/>
+            <path class="wr-graph__edge wr-graph__edge--cond" data-edge="newc-end" d="M215 514 L215 556" marker-end="url(#wr-arrow)"/>
+            <text class="wr-graph__elabel" x="82" y="130">buy / browse</text>
+            <text class="wr-graph__elabel" x="222" y="230">free</text>
+            <text class="wr-graph__elabel" x="414" y="400">json</text>
+            <text class="wr-graph__elabel" x="86" y="420">more</text>
+            <text class="wr-graph__elabel" x="222" y="540">done</text>
+          </g>
+          <g class="wr-graph__nodes">
+            <g class="wr-graph__node" data-node="validate"><rect x="150" y="40" width="130" height="34" rx="8"/><text x="215" y="61">validate</text></g>
+            <g class="wr-graph__node" data-node="router"><rect x="150" y="120" width="130" height="34" rx="8"/><text x="215" y="141">router</text></g>
+            <g class="wr-graph__node" data-node="slots"><rect x="10" y="210" width="130" height="34" rx="8"/><text x="75" y="231">extractSlots</text></g>
+            <g class="wr-graph__node" data-node="select"><rect x="150" y="300" width="130" height="34" rx="8"/><text x="215" y="321">selectComponent</text></g>
+            <g class="wr-graph__node" data-node="create"><rect x="150" y="390" width="130" height="34" rx="8"/><text x="215" y="411">createComponent</text></g>
+            <g class="wr-graph__node" data-node="stream"><rect x="300" y="390" width="110" height="34" rx="8"/><text x="355" y="411">stream</text></g>
+            <g class="wr-graph__node" data-node="newc"><rect x="150" y="480" width="130" height="34" rx="8"/><text x="215" y="501">newComponent</text></g>
+            <g class="wr-graph__node wr-graph__node--term" data-node="end"><rect x="150" y="556" width="130" height="34" rx="17"/><text x="215" y="577">end</text></g>
+          </g>
+          <text class="wr-graph__tag" data-tag="route" x="288" y="141"></text>
+          <text class="wr-graph__tag" data-tag="slots" x="20" y="268"></text>
+          <text class="wr-graph__tag" data-tag="comp" x="288" y="321"></text>
+          <circle class="wr-graph__pulse" data-wr-pulse r="4" cx="215" cy="40" filter="url(#wr-glow)"/>
+        </svg>
+        <svg class="wr-graph__page wr-page" viewBox="0 0 250 600" aria-hidden="true" focusable="false">
+          <rect class="wr-page__frame" x="0" y="20" width="250" height="560" rx="14"/>
+          <rect class="wr-page__chrome" x="0" y="20" width="250" height="26" rx="14"/>
+          <circle class="wr-page__dot" cx="14" cy="33" r="3"/><circle class="wr-page__dot" cx="25" cy="33" r="3"/><circle class="wr-page__dot" cx="36" cy="33" r="3"/>
+          <rect class="wr-page__url" x="54" y="28" width="150" height="10" rx="5"/>
+          <g transform="translate(0 20)">
+            <g data-wr-page><g class="wr-page__blk is-on"><rect class="wr-page__ph" x="16" y="40" width="150" height="12" rx="3"/><rect class="wr-page__ph2" x="16" y="60" width="200" height="6" rx="3"/><rect class="wr-page__ph2" x="16" y="72" width="170" height="6" rx="3"/><text class="wr-page__lbl" x="200" y="49">heading</text></g><g class="wr-page__blk is-on"><rect class="wr-page__acc" x="16" y="98" width="52" height="16" rx="8"/><rect class="wr-page__ph" x="74" y="98" width="44" height="16" rx="8"/><rect class="wr-page__ph" x="124" y="98" width="58" height="16" rx="8"/><text class="wr-page__lbl" x="190" y="109">filters</text></g><g class="wr-page__blk is-on"><rect class="wr-page__card" x="16" y="138" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="24" y="146" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="24" y="190" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="24" y="200" width="26" height="5" rx="2"/><rect class="wr-page__card" x="128" y="138" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="136" y="146" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="136" y="190" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="136" y="200" width="26" height="5" rx="2"/><rect class="wr-page__card" x="16" y="220" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="24" y="228" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="24" y="272" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="24" y="282" width="26" height="5" rx="2"/><rect class="wr-page__card" x="128" y="220" width="104" height="74" rx="6"/><rect class="wr-page__ph2" x="136" y="228" width="88" height="38" rx="4"/><rect class="wr-page__ph" x="136" y="272" width="56" height="6" rx="3"/><rect class="wr-page__acc wr-page__acc--soft" x="136" y="282" width="26" height="5" rx="2"/><text class="wr-page__lbl" x="16" y="314">product-grid</text></g><g class="wr-page__blk is-on"><rect class="wr-page__card" x="16" y="336" width="218" height="44" rx="8"/><rect class="wr-page__ph" x="28" y="348" width="100" height="7" rx="3"/><rect class="wr-page__ph2" x="28" y="361" width="70" height="5" rx="2"/><rect class="wr-page__acc" x="160" y="349" width="62" height="18" rx="9"/></g></g>
+            <rect class="wr-page__prompt" x="12" y="516" width="226" height="32" rx="16"/>
+            <text class="wr-page__prompt-text" data-wr-prompt x="26" y="536">Show me running shoes</text>
+            <g class="wr-page__send" data-wr-send><rect x="214" y="522" width="20" height="20" rx="10"/><path d="M224 537 L224 527 M220 531 L224 527 L228 531"/></g>
+          </g>
+        </svg>
       </div>
-      <div data-reveal="d1"><div class="prose"><p>Full product details are still in development. Check back soon, or get in touch to be notified at launch.</p></div><ul class="pills"><li class="pill">conversational site-building</li><li class="pill">agent-generated CMS</li></ul></div>
+    </figure>
+    <div class="wr-hero__bar" data-reveal="d3">
+      <div class="meta-card"><div class="meta-card__place"><span class="globe" aria-hidden="true"></span>Zagreb, HR</div><div class="meta-card__text">One site.<br>A page per visitor.</div></div>
+      <nav class="wr-jump" aria-label="On this page"><span class="wr-jump__label">Jump to</span><a href="#how">How it works</a><a href="#flows">Flows</a><a href="#components">Components</a><a href="#platform">Platform</a><a href="#roadmap">Roadmap</a><a href="#funding">Funding</a><a href="#contact">Contact</a></nav>
     </div>
   </div>
 </section>
 
-{% include "partials/product-closing.njk" %}
+<!-- ============ 01 WHY GENERATIVE UI ============ -->
+<section class="facts section" id="why">
+  {{ bgVideo("ringed-planet") }}
+  <div class="wrap facts__inner">
+    <div class="title-block wr-why__title" data-reveal>
+      <p class="st-code">01 · Why generative UI</p>
+      <h2>Website created by the visitor</h2>
+    </div>
+    <div class="two-col wr-why">
+      <div class="prose" data-reveal="d1">
+        <p>Websites still speak to an average visitor. Everyone gets the same pages in the same order, and has to dig for the one thing they came for.</p>
+        <p>webAgen turns that around. The visitor says what they need, and the site answers with a page built for that request: <b>the right products, the right answer, the right next step.</b></p>
+        <p>It is the next step in a line we have built along for twenty years. webAgen is a CMS for agentic websites: a core agent, a component library and an admin, extended for each client.</p>
+      </div>
+      <ol class="wr-era wr-era--stack">
+        <li class="wr-era__step" data-reveal><span class="wr-era__idx">01</span><h3>Speaks to each visitor.</h3><p>Every page is assembled for the question in front of it, not picked from a sitemap.</p></li>
+        <li class="wr-era__step" data-reveal="d1"><span class="wr-era__idx">02</span><h3>Built from vetted parts.</h3><p>The agent can only use components the team has designed, built and approved. It fills them; it does not invent them.</p></li>
+        <li class="wr-era__step" data-reveal="d2"><span class="wr-era__idx">03</span><h3>Guided, not random.</h3><p>Navigation flows give the agent an agenda: what to ask, what to show and when the job is done.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 HOW IT WORKS ============ -->
+<section class="section section--bordered" id="how">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>02 · How it works</p><h2 data-reveal="d1">How a page gets built</h2></div><p class="lede" data-reveal="d2">Every request runs through a small graph of steps. Each step either makes one decision or builds one component, and every component streams to the browser as soon as it exists.</p></div>
+    <div class="loop-grid">
+      <ol class="service-list">
+        <li class="service-list__item" data-reveal><span class="service-list__index">01</span><h3>Validate.</h3><p>Checks every request for jailbreak attempts, and keeps free-form questions on topic for the site.</p></li>
+        <li class="service-list__item" data-reveal><span class="service-list__index">02</span><h3>Route.</h3><p>Decides whether the visitor is just asking, browsing or buying. Browsing and buying start a navigation flow; a flow already in progress keeps going.</p></li>
+        <li class="service-list__item" data-reveal><span class="service-list__index">03</span><h3>Understand.</h3><p>Inside a flow, pulls the details the visitor has given into slots: <em>activity, size, budget.</em> It also checks the answer still fits the flow.</p></li>
+        <li class="service-list__item" data-reveal><span class="service-list__index">04</span><h3>Select and fill.</h3><p>Picks the next component from the library and fills its props from the site's content and the visitor's slots.</p></li>
+        <li class="service-list__item" data-reveal><span class="service-list__index">05</span><h3>Stream and repeat.</h3><p>Streams the component as JSON. The browser maps it to a real React component and renders it. The graph then decides: another component, or done.</p></li>
+      </ol>
+      <figure class="diagram diagram--side wr-trace" data-wr-trace data-reveal="d1">
+        <div class="diagram__frame wr-trace__frame">
+          <div class="wr-trace__head"><span class="st-code">Request</span><span class="wr-trace__q">"Trail shoes under 120"</span></div>
+          <ol class="wr-trace__log">
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">validate</span><span>on topic · ok</span></li>
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">route</span><span>browse</span></li>
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">slots</span><span>activity=trail · budget=120</span></li>
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">select</span><span>heading</span></li>
+            <li class="wr-trace__line wr-trace__line--stream" data-trace-line data-fill="0"><span class="wr-trace__tag">stream</span><code>{"name":"heading","props":{…}}</code></li>
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">select</span><span>product-grid</span></li>
+            <li class="wr-trace__line wr-trace__line--stream" data-trace-line data-fill="1"><code>{"name":"product-grid","props":{"items":4}}</code></li>
+            <li class="wr-trace__line" data-trace-line><span class="wr-trace__tag">select</span><span>cta</span></li>
+            <li class="wr-trace__line wr-trace__line--stream" data-trace-line data-fill="2"><code>{"name":"cta","props":{…}}</code></li>
+            <li class="wr-trace__line wr-trace__line--done" data-trace-line><span class="wr-trace__tag">done</span><span>3 components · 1 request</span></li>
+          </ol>
+          <div class="wr-trace__page" aria-hidden="true">
+            <div class="wr-trace__blk wr-trace__blk--heading" data-trace-blk><span></span><span></span></div>
+            <div class="wr-trace__blk wr-trace__blk--grid" data-trace-blk><span></span><span></span><span></span><span></span></div>
+            <div class="wr-trace__blk wr-trace__blk--cta" data-trace-blk><span></span><span></span></div>
+          </div>
+        </div>
+        <figcaption><span class="st-code">Request trace · illustrative</span><span>Placeholders appear first; each block fills in the moment its JSON arrives.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 NAVIGATION FLOWS ============ -->
+<section class="section section--bordered" id="flows">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>03 · Navigation flows</p><h2 data-reveal="d1">Conversations with an agenda</h2></div><p class="lede" data-reveal="d2">Free chat is fine for questions. Selling needs a path. Flows are those paths.</p></div>
+    <div class="two-col">
+      <div class="prose" data-reveal>
+        <p>A flow is a short agenda the team defines: the questions to ask, the details to collect and the components to show along the way.</p>
+        <p>In the webshop demo, <b>Browse</b> narrows the catalogue question by question and keeps what it learned. <b>Buy</b> collects only what it needs, shows the match and closes.</p>
+        <p>The visitor never sees a form. They answer in their own words, the agent fills the slots, and the page rebuilds around each answer. They can leave a flow at any point, and "Start something new" clears it.</p>
+      </div>
+      <figure class="wr-convo" data-reveal="d1">
+        <ol class="wr-convo__list">
+          <li class="wr-convo__turn">
+            <p class="wr-convo__say">"I need running shoes"</p>
+            <ul class="wr-convo__state"><li class="wr-chip wr-chip--flow">flow: browse</li><li class="wr-chip">activity: running</li></ul>
+            <p class="wr-convo__out">heading · filters · product grid</p>
+          </li>
+          <li class="wr-convo__turn">
+            <p class="wr-convo__say">"Size 42, under 120"</p>
+            <ul class="wr-convo__state"><li class="wr-chip wr-chip--flow">flow: browse</li><li class="wr-chip">size: 42</li><li class="wr-chip">budget: 120</li></ul>
+            <p class="wr-convo__out">product grid, narrowed</p>
+          </li>
+          <li class="wr-convo__turn">
+            <p class="wr-convo__say">"The yellow pair"</p>
+            <ul class="wr-convo__state"><li class="wr-chip wr-chip--flow wr-chip--buy">flow: buy</li><li class="wr-chip">match</li></ul>
+            <p class="wr-convo__out">product detail · add to cart</p>
+          </li>
+        </ol>
+        <figcaption><span class="st-code">Webshop demo · illustrative</span><span>Slots carry over between turns; the page is rebuilt around each answer.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 COMPONENTS ============ -->
+<section class="section section--bordered" id="components">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>04 · Components</p><h2 data-reveal="d1">A library, not a blank canvas</h2></div><p class="lede" data-reveal="d2">The agent is only as good as the parts it can use. So every site starts with a component library.</p></div>
+    <div class="two-col">
+      <div data-reveal>
+        <div class="prose"><p>A component is one small, designed piece of UI: a heading, a product grid, a comparison table, a call to action. Each one ships with four things.</p></div>
+        <dl class="facts-dl wr-anatomy">
+          <div><dt>Ruleset</dt><dd>When to use it, and when not to.</dd></div>
+          <div><dt>JSON</dt><dd>The props the agent fills, with their types and limits.</dd></div>
+          <div><dt>Links</dt><dd>Which components can follow it.</dd></div>
+          <div><dt>Examples</dt><dd>Good pages built from it, for the agent to follow.</dd></div>
+        </dl>
+        <p class="stage__note">These are compiled into the agent's instructions, so the generator always matches the library the team has approved. Brand, layout and accessibility are decided once, at design time, not on every request.</p>
+      </div>
+      <figure class="wr-spec" data-reveal="d1">
+        <div class="wr-spec__head"><span class="st-code">product-grid</span><span class="st-code">Component spec · excerpt</span></div>
+<pre class="wr-spec__code"><code><span class="wr-spec__k">rules</span>
+  use when the visitor compares several products
+  4 to 8 items, one category per grid
+  never before a category is known
+
+<span class="wr-spec__k">props</span>
+  {
+    <span class="wr-spec__s">"title"</span>: string,
+    <span class="wr-spec__s">"items"</span>: Product[4..8],
+    <span class="wr-spec__s">"filters"</span>?: Filter[]
+  }
+
+<span class="wr-spec__k">links</span>
+  product-detail · filters · cta</code></pre>
+        <figcaption>Illustrative. Real specs also carry examples and UX notes.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="wr-lanes" data-reveal>
+      <div class="wr-lanes__grid">
+        <div class="wr-lanes__lane">
+          <p class="wr-lanes__role"><span class="wr-lanes__idx">01</span>Design</p>
+          <ol class="wr-lanes__steps"><li>Clickable prototype</li><li>Cut into components</li><li>Rulesets and UX, with links</li><li>Navigation flows and questions</li><li>Example layouts</li></ol>
+        </div>
+        <div class="wr-lanes__lane">
+          <p class="wr-lanes__role"><span class="wr-lanes__idx">02</span>Build</p>
+          <ol class="wr-lanes__steps"><li>Review the designs</li><li>React components</li><li>Instructions: rulesets, JSON, examples</li></ol>
+        </div>
+        <div class="wr-lanes__lane wr-lanes__lane--goal">
+          <p class="wr-lanes__role"><span class="wr-lanes__idx">03</span>Generate</p>
+          <ol class="wr-lanes__steps"><li>Site content + instructions</li><li>webAgen builds the page, per visitor</li></ol>
+        </div>
+      </div>
+      <figcaption><span class="st-code">Template pipeline · v1</span><span>Design decides what the agent may use. Build makes it real. Generate is the only step that runs on every visit.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 05 PLATFORM ============ -->
+<section class="section section--bordered" id="platform">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>05 · Platform</p><h2 data-reveal="d1">From content to a published site</h2></div><p class="lede" data-reveal="d2">The platform turns that pipeline into a product a team can run without touching code.</p></div>
+    <div class="journey" data-journey data-reveal>
+      <ol class="journey__steps">
+        <li class="journey__step"><span class="journey__node" aria-hidden="true"></span><span class="journey__idx">01</span><h3>Content first.</h3><p>Upload documents or a reference site. The agent drafts the site's content as a file the team can edit.</p><span class="journey__ref">Content</span></li>
+        <li class="journey__step"><span class="journey__node" aria-hidden="true"></span><span class="journey__idx">02</span><h3>Template or new design.</h3><p>Start from a prebuilt template, or design with the design agent from references and prompts.</p><span class="journey__ref">Design · Templates</span></li>
+        <li class="journey__step"><span class="journey__node" aria-hidden="true"></span><span class="journey__idx">03</span><h3>Components and flows.</h3><p>Cut the prototype into components, set rulesets and links, and define the navigation flows and their questions.</p><span class="journey__ref">Components · Flows</span></li>
+        <li class="journey__step"><span class="journey__node" aria-hidden="true"></span><span class="journey__idx">04</span><h3>Built in the background.</h3><p>The dev agent turns approved designs into React components and regenerates the agent's instructions. Nobody handles the code.</p><span class="journey__ref">Dev agent</span></li>
+        <li class="journey__step"><span class="journey__node" aria-hidden="true"></span><span class="journey__idx">05</span><h3>Preview and publish.</h3><p>Chat with the site as a visitor, then publish. Every version is kept.</p><span class="journey__ref">Preview · Publish</span></li>
+      </ol>
+    </div>
+    <div class="fact-grid fact-grid--3">
+      <div class="fact" data-reveal><div class="fact__num fact__num--text">One agent panel.</div><div class="fact__cap">The design and dev agents sit in one panel on every site page: describe a change, then apply or undo it.</div></div>
+      <div class="fact" data-reveal="d1"><div class="fact__num fact__num--text">Every version kept.</div><div class="fact__cap">Each publish is a version. Unpublish or roll back at any time, without rebuilding.</div></div>
+      <div class="fact" data-reveal="d2"><div class="fact__num fact__num--text">Built for teams.</div><div class="fact__cap">Workspaces, roles and per-site access, so designers, editors and admins each see what they need.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 USE CASES ============ -->
+<section class="section section--bordered" id="use-cases">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>06 · Use cases</p><h2 data-reveal="d1">Two live demos, one on the way</h2></div><p class="lede" data-reveal="d2">Each use case is a component library and a set of flows. The agent underneath is the same.</p></div>
+    <ul class="wr-demos">
+      <li data-reveal>
+        <a class="wr-demo" href="{{ demo }}/webshop/" target="_blank" rel="noopener">
+          <img class="wr-demo__shot" src="/assets/images/webagen-webshop.jpg" width="1200" height="750" alt="The webAgen webshop demo: a storefront page built from the visitor's request" loading="lazy" decoding="async">
+          <span class="wr-demo__body">
+            <span class="wr-demo__head"><span class="wr-demo__title">Webshop</span><span class="badge badge--live">Live</span></span>
+            <span class="wr-demo__text">A storefront with browse and buy flows, from "show me running shoes" to the right pair.</span>
+            <span class="ulink">Open demo <span class="ulink__arr">↗</span></span>
+          </span>
+        </a>
+      </li>
+      <li data-reveal="d1">
+        <a class="wr-demo" href="{{ demo }}/website/" target="_blank" rel="noopener">
+          <img class="wr-demo__shot" src="/assets/images/webagen-website.jpg" width="1200" height="750" alt="The webAgen website demo: a company page built from the visitor's request" loading="lazy" decoding="async">
+          <span class="wr-demo__body">
+            <span class="wr-demo__head"><span class="wr-demo__title">Website</span><span class="badge badge--live">Live</span></span>
+            <span class="wr-demo__text">A company site that builds an overview, product or about page on request.</span>
+            <span class="ulink">Open demo <span class="ulink__arr">↗</span></span>
+          </span>
+        </a>
+      </li>
+      <li data-reveal="d2">
+        <div class="wr-demo wr-demo--planned">
+          <span class="wr-demo__shot wr-demo__shot--planned" aria-hidden="true"><span class="wr-demo__ask">"Flights to Lisbon in May, two adults"</span></span>
+          <span class="wr-demo__body">
+            <span class="wr-demo__head"><span class="wr-demo__title">Travel booking</span><span class="badge badge--dev">Planned</span></span>
+            <span class="wr-demo__text">A multi-step booking flow for flights and hotels: dates, travellers and budget collected in conversation, options built as the visitor narrows them down.</span>
+            <span class="wr-demo__soon">Being scoped</span>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 ROADMAP ============ -->
+<section class="facts section" id="roadmap">
+  {{ bgVideo("deep-space") }}
+  <div class="wrap facts__inner">
+    <div class="section-head"><div><p class="st-code" data-reveal>07 · Roadmap</p><h2 data-reveal="d1">What's next</h2></div><p class="lede" data-reveal="d2">From two demos to a platform teams can run on their own.</p></div>
+    <ol class="roadmap">
+      <li class="roadmap__item" data-reveal>
+        <span class="roadmap__idx">01</span>
+        <div class="roadmap__head"><h3>Proof of concept</h3><span class="badge">Done</span></div>
+        <p>The agent, the component approach and two working use cases, live in the browser.</p>
+        <ul class="roadmap__list"><li>Proof of concept and prototype</li><li>Training data set</li><li>Streaming responses</li><li>Website and webshop use cases</li><li>Navigation flows</li></ul>
+      </li>
+      <li class="roadmap__item" data-reveal>
+        <span class="roadmap__idx">02</span>
+        <div class="roadmap__head"><h3>Foundations</h3><span class="badge badge--live">Now</span></div>
+        <p>A cleaner core and a designed platform, before the platform is built.</p>
+        <ul class="roadmap__list"><li>New graph with shared state</li><li>Move onto the Astro Synapse SDK</li><li>Platform design: user stories, wireframes, data model</li></ul>
+      </li>
+      <li class="roadmap__item" data-reveal>
+        <span class="roadmap__idx">03</span>
+        <div class="roadmap__head"><h3>Platform MVP</h3><span class="badge badge--wait">Next</span></div>
+        <p>Everything a team needs to build and publish a site with the agents, and the first sites running on it.</p>
+        <ul class="roadmap__list"><li>Agent panel: design and dev agents</li><li>Component library and flow editor</li><li>Preview and publish</li><li>Travel booking use case</li><li>First pilot sites</li></ul>
+      </li>
+      <li class="roadmap__item" data-reveal>
+        <span class="roadmap__idx">04</span>
+        <div class="roadmap__head"><h3>Own model</h3><span class="badge badge--dev">Later</span></div>
+        <p>A small model trained on component JSON: faster and cheaper pages, on every visit.</p>
+        <ul class="roadmap__list"><li>Fine-tuned page generation model</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 08 FUNDING ============ -->
+<section class="section section--bordered" id="funding">
+  <div class="wrap">
+    <div class="section-head"><div><p class="st-code" data-reveal>08 · Funding</p><h2 data-reveal="d1">Pilots and investment</h2></div><p class="lede" data-reveal="d2">We are looking for two kinds of partner to take webAgen from demo to platform.</p></div>
+    <div class="tiers wr-tiers">
+      <div class="tier" data-reveal><span class="tier__idx">Pilots</span><h3>Early sites.</h3><p>Businesses that run their website or shop on webAgen early, shape the flows around their own customers and get priority support while the platform is built.</p></div>
+      <div class="tier" data-reveal="d1"><span class="tier__idx">Investment</span><h3>Seed.</h3><p>Funding to build the platform MVP and onboard the first pilot sites.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 TALK TO US ============ -->
+<section class="closing" id="contact">
+  <div class="wrap two-col">
+    <div class="title-block" data-reveal>
+      <p class="st-code">09 · Talk to us</p>
+      <h2>Talk to us</h2>
+      <p class="lede">Want to pilot webAgen on your site, or invest in it? Tell us what your visitors come for.</p>
+    </div>
+    <div data-reveal="d1">
+      <a class="closing__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <div class="cta-row"><a class="btn btn--primary" href="/contact/">Contact us →</a><a class="btn btn--ghost" href="{{ demo }}/webshop/" target="_blank" rel="noopener">Webshop demo ↗</a><a class="btn btn--ghost" href="/research/">← All research</a></div>
+      <p class="st-code closing__credit">The graph, request trace, conversation and component spec on this page are illustrative.</p>
+    </div>
+  </div>
+</section>
